@@ -1,92 +1,107 @@
 # Kanban Task Dashboard
 
-Production-grade Kanban ToDo Dashboard built with Next.js 15, React Query, Zustand, dnd-kit, and shadcn/ui.
+Kanban ToDo dashboard built with Next.js, React Query, Zustand, and dnd-kit.
+The project demonstrates frontend architecture, server-state management, and drag-and-drop interactions using a mock API.
+
+---
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
-- **Server State**: TanStack React Query
-- **Client State**: Zustand
-- **HTTP**: Axios
-- **Drag & Drop**: dnd-kit
-- **UI**: shadcn/ui + Tailwind CSS
-- **Mock API**: json-server
+* Next.js 15 (App Router)
+* TanStack React Query
+* Zustand
+* dnd-kit
+* shadcn/ui + Tailwind CSS
+* json-server (mock API)
 
-## Setup Instructions
+---
 
-### 1. Install dependencies
+## Features
+
+* Create, update, and delete tasks
+* Drag and drop between columns
+* Infinite scroll per column
+* Search by title or description (debounced)
+* Optimistic UI updates
+* Toast feedback
+
+---
+
+## Local Setup
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 2. Start the mock API (in a separate terminal)
+Start the mock API:
 
 ```bash
 npm run api
 ```
 
-This starts json-server on `http://localhost:4000` with `db.json`.  
-API endpoint: [http://localhost:4000/tasks](http://localhost:4000/tasks)
-
-### 3. Start the development server
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+App runs at:
 
-### Alternative: Global json-server
-
-```bash
-npm install -g json-server
-json-server --watch db.json --port 4000
+```
+http://localhost:3000
 ```
 
-## Features
+API runs at:
 
-- **CRUD**: Create, update, delete tasks
-- **Drag & Drop**: Move tasks between columns (backlog, in_progress, review, done)
-- **Pagination**: Load more per column via infinite scroll
-- **Search**: Debounced search by title or description
-- **Optimistic Updates**: Instant UI feedback on mutations
-- **Toast Notifications**: Success and error feedback
+```
+http://localhost:4000/tasks
+```
+
+---
+
+## Deployment
+
+Live demo:
+
+```
+https://mind-luster-xi.vercel.app/
+```
+
+The project is deployed on Vercel.
+
+---
+
+## Important Note (Mock API Limitation)
+
+This project uses a mock database (`db.json`).
+
+In the deployed version, create, update, and delete operations do not persist after refresh due to Vercel's serverless filesystem limitations.
+
+Locally, all CRUD operations work correctly using json-server.
+
+---
 
 ## Project Structure
 
 ```
 src/
-├── app/                 # Next.js App Router
-├── providers/           # React Query provider
-├── features/tasks/     # Task feature module
-│   ├── api/            # API layer
-│   ├── hooks/          # React Query hooks
-│   ├── store/          # Zustand store (UI state)
-│   ├── components/     # Task UI components
-│   ├── constants/
-│   └── utils/
-└── shared/             # Shared utilities and components
-    ├── lib/            # Axios, QueryClient, utils
-    ├── hooks/          # useDebounce, useToast
-    └── components/     # Loader, EmptyState, shadcn UI
+  app/
+  features/tasks/
+  shared/
+  providers/
 ```
+
+Feature-based architecture is used to keep logic modular and maintainable.
+
+---
 
 ## Scripts
 
-- `npm run dev` - Start Next.js dev server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run api` - Start json-server on port 4000
-- `npm run lint` - Run ESLint
-
-## Deployment
-
-Deploy to [Vercel](https://vercel.com) (recommended for Next.js):
-
-1. Push the repository to GitHub
-2. Import the project at [vercel.com/new](https://vercel.com/new)
-3. Add environment variable `NEXT_PUBLIC_API_URL` = `http://localhost:4000` for local API, or your production API URL
-4. Deploy
-
-**Note:** The mock API (json-server) runs locally. For production, replace the Axios baseURL in `src/shared/lib/axios.js` with your deployed API URL, or use a serverless function.
+```
+npm run dev     # start Next.js
+npm run api     # start mock API
+npm run build   # production build
+npm run start   # run production build
+```
