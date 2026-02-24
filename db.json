@@ -1,0 +1,76 @@
+{
+  "tasks": [
+    {
+      "id": "24dc",
+      "title": "Dolorum cumque minim",
+      "description": "Corrupti saepe magn11",
+      "column": "backlog"
+    },
+    {
+      "id": "2dd4",
+      "title": "task 1",
+      "description": "",
+      "column": "in_progress"
+    },
+    {
+      "id": "24dd",
+      "title": "Design login page",
+      "description": "Create responsive login UI with validation",
+      "column": "backlog"
+    },
+    {
+      "id": "24de",
+      "title": "Setup authentication API",
+      "description": "Integrate JWT authentication with backend",
+      "column": "in_progress"
+    },
+    {
+      "id": "24df",
+      "title": "Fix navbar responsiveness",
+      "description": "Resolve layout issues on mobile devices",
+      "column": "review"
+    },
+    {
+      "id": "24dg",
+      "title": "Implement drag and drop",
+      "description": "Use dnd-kit to enable task movement",
+      "column": "done"
+    },
+    {
+      "id": "24dh",
+      "title": "Add search functionality",
+      "description": "Enable filtering tasks by title and description",
+      "column": "backlog"
+    },
+    {
+      "id": "24di",
+      "title": "Optimize React Query cache",
+      "description": "Improve performance using proper invalidation",
+      "column": "in_progress"
+    },
+    {
+      "id": "24dj",
+      "title": "Create task modal",
+      "description": "Build modal using shadcn dialog component",
+      "column": "review"
+    },
+    {
+      "id": "24dk",
+      "title": "Deploy project to Vercel",
+      "description": "Prepare environment variables and deploy",
+      "column": "done"
+    },
+    {
+      "id": "24dl",
+      "title": "Add loading skeleton",
+      "description": "Improve UX during data loading",
+      "column": "backlog"
+    },
+    {
+      "id": "24dm",
+      "title": "Implement infinite scroll",
+      "description": "Load tasks dynamically when scrolling",
+      "column": "in_progress"
+    }
+  ]
+}
